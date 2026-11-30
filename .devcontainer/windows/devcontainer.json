@@ -1,8 +1,9 @@
 {
-  "name": "ROS Workshop (Jazzy)",
+  "name": "ROS Workshop (Jazzy, Windows/WSL)",
 
   "dockerComposeFile": [
-    "../docker/docker-compose.yaml"
+    "../../docker/docker-compose.yaml",
+    "../../docker/docker-compose.wsl.yaml"
   ],
 
   "service": "ros_workshop",

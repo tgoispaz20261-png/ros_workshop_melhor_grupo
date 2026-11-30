@@ -23,6 +23,8 @@ RUN apt-get update && apt-get install -y \
     python3-scipy \
     python3-matplotlib \
     python3-transforms3d \
+    tmux \
+    wget \
     && rm -rf /var/lib/apt/lists/*
 
 # Atualiza a chave do repositório do ROS (evita falhas de apt por chave expirada)
@@ -45,6 +47,13 @@ RUN apt-get update && apt-get install -y \
     ros-jazzy-tf2-tools \
     ros-jazzy-xacro \
     ros-jazzy-joint-state-publisher-gui \
+    ros-jazzy-cv-bridge \
+    ros-jazzy-message-filters \
+    ros-jazzy-vision-msgs \
+    ros-jazzy-image-transport \
+    ros-jazzy-rqt-image-view \
+    libopencv-dev \
+    python3-opencv \
     && rm -rf /var/lib/apt/lists/*
 
 ENV TURTLEBOT3_MODEL=burger
