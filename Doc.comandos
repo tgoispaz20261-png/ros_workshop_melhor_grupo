@@ -1,0 +1,75 @@
+Comandos importantes do projeto:
+
+dica: se você estiver usando um mesmo terminal e já tiver usado algum comando que queira usar de novo você pode apertas as setinhas para cima e para baixo do computador para ver os comandos anteriores usados.
+
+
+
+
+NO TERMINAL DO COMPUTADOR:
+
+
+ROS_DOMAIN_ID=01 docker compose -f docker/docker-compose.yaml up -d
+
+cria o container ros_do_melhor_grupo, o id é importante, esse é o id do nosso grupo e não pode ser igual ao dos outros grupos, esse comando só é necessário uma vez, só vamos usar um container e não precisa apagar ele. 
+
+Docker rm ros_do_melhor_grupo
+
+apaga o container desligado, não precisa usar só se acidentalmente for criado mais de um mas é difícil de acontecer, tá aqui por emergência.
+
+docker container ls -a 
+
+mostra todos os containers que você criou no seu computador, inclusive os inativos. 
+Obs: docker container ls  mostra todos os containers ativos
+
+docker start ros_do_melhor_grupo
+
+inicia o container caso esteja desligado (vai ser usado toda vez que for abrir o container e não já houver um terminal aberto)
+
+xhost +local:docker
+
+dá autoridade ao docker para que ele abra coisas externas usando o computador, como o gazebo, é bom dar sempre depois de de ligar o container
+
+
+docker stop ros_do_melhor_grupo
+
+desliga o container ligado, é preciso fazer isso para evitar que o container fique rodando enquanto o computador é usado para outras coisas ou para desligar o computador sem prejudicar o container
+
+docker exec -it ros_do_melhor_grupo bash
+
+abre um terminal dentro do container [vamos usar muito]
+
+
+
+
+
+NO TERMINAL DO CONTAINER:
+
+
+exit
+ 
+saí do terminal do container,
+
+
+source /opt/ros/jazzy/setup.bash ou source ~/.bashrc
+
+atualizada os pacotes no container do docker [ usa em todos os terminais antes de dar o colcon build]
+
+
+colcon build
+
+extraí as mudanças feitas nos arquivos [ essencial para nós que vamos usar um container, se esse não fosse o caso teríamos de usar um novo container toda vez depois de modificar um arquivo]
+
+
+ros2 pkg create --build-type ament_cmake --license Apache-2.0 <package_name>
+
+cria  um documento de texto que vai ser lido em c [ele vai ser criado na pasta em que você está no terminal]
+
+ros2 pkg create --build-type ament_cmake --license Apache-2.0 --node-name my_node my_package
+
+cria um pacote com um include, src, cmake [ onde vai ficar um código em c] e um package.xhml [ vai ser usado para rodar, iniciar o projeto junto com o cmake]
+
+
+ros2 run my_package my_node
+
+inicia o pacote com o nome my_package e o nó my_node [inicia o programa que nós vamos criar]
+
