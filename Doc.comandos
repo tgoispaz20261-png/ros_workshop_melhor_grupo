@@ -72,4 +72,5 @@ cria um pacote com um include, src, cmake [ onde vai ficar um código em c] e um
 ros2 run my_package my_node
 
 inicia o pacote com o nome my_package e o nó my_node [inicia o programa que nós vamos criar]
+ROS_DOMAIN_ID=67 docker copmpose -f/docker/docker compose.yaml build
 
