@@ -7,6 +7,9 @@ dica: se você estiver usando um mesmo terminal e já tiver usado algum comando 
 
 NO TERMINAL DO COMPUTADOR:
 
+docker compose -f docker/docker-compose.yaml build
+
+constroi a imagem do docker, precisa fazer isso antes de fazer o container
 
 ROS_DOMAIN_ID=01 docker compose -f docker/docker-compose.yaml up -d
 
