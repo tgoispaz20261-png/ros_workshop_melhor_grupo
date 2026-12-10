@@ -1,8 +1,3 @@
-# Aula 2 — sim.launch.py
-# Abre o mundo sala.sdf (deste pacote), publica o robot_description a partir do
-# xacro do pacote robo_description, cria o robô no Gazebo e liga a ponte
-# Gazebo <-> ROS 2. Complete os TODO 1 e 2.
-# Uso: ros2 launch robo_gazebo sim.launch.py
 import os
 
 from ament_index_python.packages import get_package_share_directory
@@ -29,15 +24,23 @@ def generate_launch_description():
     rsp = Node(package='robot_state_publisher', executable='robot_state_publisher',
                parameters=[{'robot_description': robot_description, 'use_sim_time': True}])
 
-    # TODO 1: nó 'create' do pacote ros_gz_sim, que cria o robô no Gazebo.
-    #   - deve ler o URDF publicado no tópico robot_description
-    #   - nome do modelo: robo; altura inicial: 0.45 m
-    #   Dica: ros2 run ros_gz_sim create --help
-    spawn = None
+    # TODO 1: cria o robô no Gazebo lendo o tópico robot_description
+    spawn = Node(
+        package='ros_gz_sim',
+        executable='create',
+        arguments=['-topic', 'robot_description', '-name', 'robo', '-z', '0.45'],
+        output='screen',
+    )
 
-    # TODO 2: nó 'parameter_bridge' do pacote ros_gz_bridge.
-    #   - parâmetro config_file apontando para config/bridge.yaml deste pacote (gazebo_pkg)
-    #   - use_sim_time ligado, como no rsp acima
-    bridge = None
+    # TODO 2: liga a ponte Gazebo <-> ROS 2 usando o bridge.yaml
+    bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        parameters=[{
+            'config_file': os.path.join(gazebo_pkg, 'config', 'bridge.yaml'),
+            'use_sim_time': True,
+        }],
+        output='screen',
+    )
 
     return LaunchDescription([gz, rsp, spawn, bridge])
